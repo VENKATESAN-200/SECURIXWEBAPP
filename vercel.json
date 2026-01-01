@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "public": false,
+  "buildCommand": "cd securix-react && npm run build",
+  "installCommand": "npm install && cd securix-react && npm install",
+  "env": {
+    "VITE_API_URL": "@vite_api_url",
+    "MONGO_URI": "@mongo_uri",
+    "JWT_SECRET": "@jwt_secret"
+  },
+  "builds": [
+    {
+      "src": "securix-backend/server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": "securix-backend/**"
+      }
+    },
+    {
+      "src": "securix-react/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "securix-react/dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "securix-backend/server.js"
+    },
+    {
+      "src": "/",
+      "dest": "securix-react/dist/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "securix-react/dist/$1"
+    }
+  ],
+  "outputDirectory": "securix-react/dist"
+}
